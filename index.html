@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>你的天赋适合做哪种副业？</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--gold:#e8c15a;--gold2:#f7e3a1;--ink:#f5f1e8;--mut:#9a958a;--line:rgba(245,241,232,.12)}
+body{font-family:"SF Pro Display",-apple-system,"PingFang SC","Helvetica Neue",sans-serif;background:#0b0b0d;color:var(--ink);min-height:100dvh;overflow-x:hidden}
+.bg{position:fixed;inset:0;pointer-events:none;background:
+ radial-gradient(600px 420px at 85% -5%,rgba(232,193,90,.20),transparent 60%),
+ radial-gradient(520px 520px at -10% 55%,rgba(120,90,255,.13),transparent 60%),
+ radial-gradient(420px 380px at 110% 95%,rgba(255,120,60,.10),transparent 60%)}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+.wrap{position:relative;width:100%;max-width:440px;margin:0 auto;padding:34px 24px 48px;min-height:100dvh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.32em;color:var(--mut);text-transform:uppercase}
+.top .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block;margin-right:8px;box-shadow:0 0 12px var(--gold)}
+.hero{margin-top:64px}
+.kicker{font-size:12px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+h1{font-size:44px;line-height:1.18;font-weight:700;letter-spacing:-.01em}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--gold2),var(--gold) 55%,#c9962e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:20px;color:#c9c4b8;font-size:15.5px;line-height:1.85;max-width:340px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chip{font-size:12px;color:#d8d2c4;border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:rgba(255,255,255,.03);backdrop-filter:blur(6px)}
+.start{margin-top:44px;width:100%;border:none;cursor:pointer;border-radius:999px;padding:18px;font-size:16.5px;font-weight:700;color:#16130a;background:linear-gradient(100deg,var(--gold2),var(--gold));box-shadow:0 12px 34px rgba(232,193,90,.28);transition:transform .15s}
+.start:active{transform:scale(.98)}
+.note{margin-top:18px;color:#6f6a5f;font-size:11.5px;line-height:1.8;text-align:center}
+.hidden{display:none!important}
+.fade{animation:fade .45s cubic-bezier(.22,.8,.3,1) both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bar{height:3px;background:rgba(255,255,255,.09);border-radius:2px;margin:34px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0;transition:width .4s cubic-bezier(.22,.8,.3,1)}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:11.5px;letter-spacing:.18em;margin-bottom:30px}
+.qnum{font-size:12px;letter-spacing:.4em;color:var(--gold);margin-bottom:12px}
+.q{font-size:24px;font-weight:650;line-height:1.5;margin-bottom:28px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(255,255,255,.035);border:1px solid var(--line);color:var(--ink);border-radius:18px;padding:17px 18px;font-size:15.5px;line-height:1.55;margin-bottom:12px;cursor:pointer;backdrop-filter:blur(8px);transition:.18s}
+.opt .letter{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(232,193,90,.45);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.opt:active{transform:scale(.985);border-color:var(--gold);background:rgba(232,193,90,.08)}
+.back{margin-top:8px;background:none;border:none;color:var(--mut);font-size:13px;cursor:pointer;padding:8px 2px}
+.card{margin-top:26px;border-radius:28px;padding:32px 26px 28px;background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 55%);border:1px solid rgba(232,193,90,.28);box-shadow:0 30px 70px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(340px 220px at 90% 0%,rgba(232,193,90,.22),transparent 60%);pointer-events:none}
+.rtype{font-size:11.5px;letter-spacing:.42em;color:var(--gold);text-transform:uppercase}
+.rtitle{font-size:34px;font-weight:750;line-height:1.28;margin:14px 0 14px}
+.rdesc{color:#d8d2c4;font-size:15px;line-height:1.9}
+.score{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.srow{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:12.5px;color:#c9c4b8}
+.srow .nm{width:52px;flex:none}
+.srow .track{flex:1;height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.srow .track i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:3px;transition:width .8s cubic-bezier(.22,.8,.3,1)}
+.srow .pc{width:36px;text-align:right;color:var(--mut)}
+.rlist{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.rlist .lab{font-size:11px;letter-spacing:.32em;color:var(--mut);margin-bottom:12px}
+.rlist div.item{display:flex;gap:11px;font-size:14.5px;line-height:1.7;color:#ece7da;margin-bottom:9px}
+.rlist b{color:var(--gold);flex:none}
+.first{margin-top:18px;background:rgba(232,193,90,.09);border:1px solid rgba(232,193,90,.25);border-radius:16px;padding:15px 17px;font-size:14px;line-height:1.75;color:#f0e6cb}
+.again{margin-top:24px;width:100%;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:16px;font-size:15px;cursor:pointer}
+.foot{margin-top:auto;padding-top:40px;display:flex;justify-content:space-between;color:#57534a;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase}
+
+/* --- animations v3 --- */
+.bg{animation:bgFloat 14s ease-in-out infinite alternate}
+@keyframes bgFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(-24px) scale(1.06)}}
+h1 em{background-size:220% 100%;animation:shimmer 3.6s linear infinite}
+@keyframes shimmer{to{background-position:220% 0}}
+.chip{animation:chipIn .7s cubic-bezier(.22,.8,.3,1) both}
+.chip:nth-child(2){animation-delay:.12s}.chip:nth-child(3){animation-delay:.24s}
+@keyframes chipIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.start{position:relative;overflow:hidden;animation:pulseGlow 2.6s ease-in-out infinite}
+.start:after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-80%}100%{left:130%}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 12px 34px rgba(232,193,90,.25)}50%{box-shadow:0 14px 46px rgba(232,193,90,.45)}}
+.opt:hover{border-color:rgba(232,193,90,.6);transform:translateY(-1px)}
+.opt.picked{border-color:var(--gold);background:rgba(232,193,90,.14)}
+.opt.picked .letter{background:var(--gold);color:#16130a}
+.bar i{box-shadow:0 0 10px rgba(232,193,90,.7)}
+.card{animation:cardIn .8s cubic-bezier(.22,.8,.3,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.rtitle{animation:fade .7s .15s both}
+.rdesc{animation:fade .7s .3s both}
+.particle{position:fixed;top:-12px;border-radius:50%;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110dvh) rotate(540deg);opacity:0}}
+.orb{position:fixed;border-radius:50%;pointer-events:none;filter:blur(2px);opacity:.5;animation:orbFloat ease-in-out infinite alternate}
+@keyframes orbFloat{from{transform:translateY(0)}to{transform:translateY(-46px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="grain"></div>
+<div class="wrap">
+  <div class="top"><span><span class="dot"></span>Talent Test</span><span>Vol. 01</span></div>
+
+  <div id="home" class="fade">
+    <div class="hero">
+      <div class="kicker">Side Hustle · 天赋测试</div>
+      <h1>你的天赋<br>适合做<em>哪种副业</em>？</h1>
+      <p class="sub">不是测你能不能赚钱。<br>是测你适合靠什么赚钱——表达、审美、逻辑、共情、执行，还是资源整合。</p>
+      <div class="chips"><span class="chip">12 道题</span><span class="chip">约 3 分钟</span><span class="chip">6 种天赋类型</span></div>
+      <button class="start" onclick="start()">开始测试 →</button>
+      <p class="note">结果为娱乐与自我探索参考<br>不构成收入承诺或职业建议</p>
+    </div>
+  </div>
+
+  <div id="quiz" class="hidden">
+    <div class="bar"><i id="fill"></i></div>
+    <div class="meta"><span id="step"></span><span>凭第一直觉选</span></div>
+    <div id="qbox">
+      <div class="qnum" id="qnum"></div>
+      <div class="q" id="qtext"></div>
+      <div id="opts"></div>
+      <button class="back" id="back" onclick="back()">← 上一题</button>
+    </div>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="card">
+      <div class="rtype" id="rtype"></div>
+      <div class="rtitle" id="rtitle"></div>
+      <p class="rdesc" id="rdesc"></p>
+      <div class="score" id="score"></div>
+      <div class="rlist"><div class="lab">适合你的副业方向</div><div id="rjobs"></div></div>
+      <div class="first" id="rfirst"></div>
+    </div>
+    <button class="again" onclick="location.reload()">重新测试</button>
+    <p class="note">截图保存你的结果卡<br>副业方向仅供探索参考，收入取决于执行与市场</p>
+  </div>
+
+  <div class="foot"><span>Find Your Talent</span><span>Est. 2026</span></div>
+</div>
+<script>
+const TYPES={
+ express:{name:"表达型",en:"The Voice",desc:"你最大的资产，是把复杂的事讲得让人想听。镜头、口播、直播、咨询，都是你的主场。别人做产品，你做信任。",jobs:["口播带货 / 探店测评","知识口播号 + 课程分销","直播助理到主播的进阶路"],first:"本周第一步：拍 3 条 60 秒口播，只讲一个你真懂的点。"},
+ visual:{name:"审美型",en:"The Eye",desc:"你对画面、排版、配色的敏感度远超常人。别人看内容，你看质感。这份审美在短视频时代可以直接变现。",jobs:["封面 / 海报 / 主图设计","图文笔记代做与账号视觉","AI 绘画提示词与风格包"],first:"本周第一步：做 5 张不同风格的封面，发出来看哪张点击最高。"},
+ logic:{name:"逻辑型",en:"The Mind",desc:"你擅长拆解、归纳、做系统。别人凭感觉做事，你能把流程变成模板、工具和可复制的产品。",jobs:["模板 / 表格 / 流程工具包","AI 工作流与提示词产品","数据整理与选品分析"],first:"本周第一步：把你最常做的一件事，写成一张清单模板。"},
+ empathy:{name:"共情型",en:"The Heart",desc:"你天生能感知别人的情绪和痛点。选题、评论区、用户需求，你比数据更早闻到味道。",jobs:["情感 / 成长类图文账号","社群运营与陪跑服务","用户访谈与需求挖掘"],first:"本周第一步：去 10 条热门笔记评论区，记下重复出现的 3 个问题。"},
+ execute:{name:"执行型",en:"The Hand",desc:"你不纠结，动手快。别人还在选赛道，你已经发了十条。副业最稀缺的不是想法，是持续交付。",jobs:["批量图文 / 测试链接矩阵","闲鱼 / 小红书店铺运营","代运营执行与内容生产"],first:"本周第一步：上架一个最小产品，价格压到最低，先跑通第一单。"},
+ resource:{name:"资源型",en:"The Bridge",desc:"你擅长把人、货、信息撮合到一起。别人单打独斗，你组局。你赚的是信息差和信任差。",jobs:["选品分销与团购团长","本地商家探店合作","达人 / 品牌撮合"],first:"本周第一步：列出你认识的 10 个有货或有流量的人，挨个聊一次。"}
+};
+const TITLES={express:"靠一张嘴吃饭的人",visual:"靠眼睛吃饭的人",logic:"靠脑子吃饭的人",empathy:"靠懂人吃饭的人",execute:"靠落地吃饭的人",resource:"靠连接吃饭的人"};
+const QS=[
+ ["朋友遇到麻烦，第一反应找你，是因为你——",[["讲得清，能把他说明白","express"],["品味好，审美靠谱","visual"],["脑子清楚，能帮他拆问题","logic"],["懂他，先安慰再说","empathy"]]],
+ ["刷到一条爆款笔记，你先注意——",[["文案钩子怎么写","express"],["封面和排版","visual"],["选题逻辑和数据","logic"],["评论区大家在共鸣什么","empathy"]]],
+ ["给你一个周末自由安排，你更想——",[["拍点东西发出来","express"],["做一套好看的图","visual"],["研究一个新工具","logic"],["约人聊天组局","resource"]]],
+ ["你最受不了的工作状态是——",[["没人听我说话","express"],["东西做得丑","visual"],["流程混乱没章法","logic"],["拖拖拉拉不落地","execute"]]],
+ ["别人夸你最多的一句话是——",[["你讲得真清楚","express"],["你眼光真好","visual"],["你想得真周全","logic"],["跟你聊天很舒服","empathy"]]],
+ ["如果今晚就要上架一个产品，你会选——",[["一节口播小课","express"],["一套封面模板","visual"],["一个效率工具包","logic"],["一份选品清单","resource"]]],
+ ["你手机里存得最多的是——",[["金句和文案截图","express"],["好看的图片和配色","visual"],["教程和工具链接","logic"],["聊天记录和人脉备注","resource"]]],
+ ["团队里，你自然而然会变成——",[["发言和汇报的人","express"],["把关视觉的人","visual"],["定方案的人","logic"],["推进进度的人","execute"]]],
+ ["赚钱这件事，你更相信——",[["把自己讲出去","express"],["把东西做漂亮","visual"],["把系统做出来","logic"],["把事情做完","execute"]]],
+ ["你更愿意花时间打磨——",[["表达和镜头感","express"],["审美和手艺","visual"],["方法和模型","logic"],["关系和渠道","resource"]]],
+ ["失败一次之后，你通常——",[["复盘话术哪里不对","express"],["重做视觉再发","visual"],["改流程和参数","logic"],["立刻换个打法再试","execute"]]],
+ ["你理想的副业状态是——",[["有粉丝听我讲","express"],["作品被夸好看","visual"],["产品自动卖","logic"],["睡醒有进账","execute"]]]
+];
+let i=0,answers=[];
+function start(){document.getElementById('home').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render()}
+function render(){
+ document.getElementById('fill').style.width=((i)/QS.length*100)+'%';
+ document.getElementById('step').textContent='QUESTION '+(i+1)+' / '+QS.length;
+ document.getElementById('qnum').textContent='Q'+String(i+1).padStart(2,'0');
+ document.getElementById('qtext').textContent=QS[i][0];
+ document.getElementById('back').style.visibility=i===0?'hidden':'visible';
+ const box=document.getElementById('opts');box.innerHTML='';
+ QS[i][1].forEach(([t,k],idx)=>{
+   const b=document.createElement('button');b.className='opt fade';b.style.animationDelay=(idx*0.06)+'s';
+   b.innerHTML='<span class="letter">'+'ABCD'[idx]+'</span><span>'+t+'</span>';
+   b.onclick=()=>{if(b.classList.contains('picked'))return;b.classList.add('picked');answers[i]=k;setTimeout(()=>{i++;i<QS.length?render():show()},260)};
+   box.appendChild(b);
+ });
+ const qb=document.getElementById('qbox');qb.classList.remove('fade');void qb.offsetWidth;qb.classList.add('fade');
+}
+function back(){if(i>0){i--;render()}}
+function show(){
+ document.getElementById('quiz').classList.add('hidden');
+ const res=document.getElementById('result');res.classList.remove('hidden');res.classList.add('fade');
+ const score={};answers.forEach(k=>score[k]=(score[k]||0)+1);
+ const sorted=Object.keys(TYPES).sort((a,b)=>(score[b]||0)-(score[a]||0));
+ const top=sorted[0],r=TYPES[top];
+ document.getElementById('rtype').textContent=r.name+' · '+r.en;
+ document.getElementById('rtitle').textContent=TITLES[top];
+ document.getElementById('rdesc').textContent=r.desc;
+ document.getElementById('score').innerHTML=sorted.map(k=>{
+   const pc=Math.round((score[k]||0)/QS.length*100);
+   return '<div class="srow"><span class="nm">'+TYPES[k].name+'</span><span class="track"><i style="width:0" data-w="'+pc+'"></i></span><span class="pc">'+pc+'%</span></div>';
+ }).join('');
+ requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.track i').forEach(el=>el.style.width=el.dataset.w+'%'),60));
+ document.getElementById('rjobs').innerHTML=r.jobs.map(j=>'<div class="item"><b>▸</b><span>'+j+'</span></div>').join('');
+ document.getElementById('rfirst').textContent=r.first;
+ window.scrollTo({top:0,behavior:'smooth'});confetti();
+}
+
+// ambient orbs
+for(let n=0;n<14;n++){const o=document.createElement('div');o.className='orb';const s=3+Math.random()*5;o.style.cssText=`left:${Math.random()*100}vw;top:${20+Math.random()*75}dvh;width:${s}px;height:${s}px;background:${Math.random()>.4?'#e8c15a':'#fff'};animation-duration:${5+Math.random()*6}s;animation-delay:${-Math.random()*6}s`;document.body.appendChild(o)}
+function confetti(){for(let n=0;n<46;n++){const c=document.createElement('div');c.className='particle';const s=4+Math.random()*6;c.style.cssText=`left:${Math.random()*100}vw;width:${s}px;height:${s*(Math.random()>.5?1:.4)}px;background:${['#e8c15a','#f7e3a1','#fff','#c9962e'][n%4]};animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.5}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}}
+</script>
+</body>
+</html>
