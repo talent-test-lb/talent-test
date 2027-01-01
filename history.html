@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你的性格，早有人在历史里活过一生</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#f5efe3;color:#26221c;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:36px 22px 60px}
+.kicker{letter-spacing:.4em;font-size:11px;color:#a33;text-align:center}
+h1{font-size:34px;line-height:1.35;text-align:center;margin:26px 0 14px;font-weight:800}
+.sub{text-align:center;color:#7a7263;font-size:14px;line-height:1.8}
+.btn{display:block;width:100%;margin:34px 0 12px;padding:16px;border:0;border-radius:999px;background:#26221c;color:#f5efe3;font-size:16px;letter-spacing:.2em}
+.meta{text-align:center;color:#a39a86;font-size:12px}
+.hidden{display:none}.bar{height:4px;background:#e2d9c6;border-radius:2px;margin:10px 0 26px}.bar i{display:block;height:100%;background:#a33;border-radius:2px;transition:width .3s}
+.step{font-size:11px;letter-spacing:.3em;color:#a39a86}.q{font-size:21px;font-weight:700;line-height:1.55;margin:14px 0 24px}
+.opt{display:block;width:100%;text-align:left;padding:16px 18px;margin:10px 0;background:#fffdf7;border:1px solid #e2d9c6;border-radius:14px;font-size:15px;color:#26221c}
+.opt:active{background:#26221c;color:#f5efe3}
+.card{background:#fffdf7;border:1px solid #e2d9c6;border-radius:20px;padding:30px 24px}
+.pct{font-size:56px;font-weight:800;color:#a33}.name{font-size:40px;font-weight:800;margin:6px 0}
+.tag{display:inline-block;border:1px solid #a33;color:#a33;border-radius:999px;padding:3px 12px;font-size:12px;margin:4px 4px 0 0}
+.voice{font-size:17px;line-height:1.8;margin:20px 0;padding:16px;background:#f5efe3;border-radius:12px}
+h3{font-size:13px;letter-spacing:.3em;color:#a33;margin:26px 0 10px}
+p{font-size:14.5px;line-height:1.9;color:#4a4438}
+.dim{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}.dim .nm{width:36px}.dim .tr{flex:1;height:6px;background:#e2d9c6;border-radius:3px}.dim .tr i{display:block;height:100%;background:#26221c;border-radius:3px}.dim .v{width:28px;text-align:right;color:#a33;font-weight:700}
+.note{text-align:center;color:#a39a86;font-size:12px;margin-top:18px;line-height:1.8}
+</style></head><body><div class="wrap">
+<div id="home"><div class="kicker">HISTORY · PERSONALITY</div>
+<h1>你的性格，<br>早有人在历史里<br>活过一生</h1>
+<p class="sub">你的抉择习惯、遇事反应<br>或许能在古人身上找到共鸣</p>
+<button class="btn" onclick="start()">开始测试</button>
+<p class="meta">16 道题 · 约 3 分钟 · 12 位历史人物原型</p></div>
+<div id="quiz" class="hidden"><div class="step" id="step"></div><div class="bar"><i id="fill"></i></div><div class="q" id="qtext"></div><div id="opts"></div></div>
+<div id="result" class="hidden"><div class="card" id="card"></div>
+<button class="btn" onclick="location.reload()">重新测试</button>
+<p class="note">截图保存你的结果<br>结果为娱乐与自我探索参考</p></div>
+</div><script>
+// dims: 决断 共情 开创 洞察 表达 经营 独立 担当
+const D=["决断","共情","开创","洞察","表达","经营","独立","担当"];
+const FIGS=[
+{n:"晏婴",era:"春秋 · 外交家 · 连接者",tags:["共情","协调","关系"],v:[44,92,49,62,73,61,39,57],voice:"言语不必高声，也能守住立场。",bio:"春秋齐国名相，历仕三朝。身材不高，说话也不高声，却总能在谈笑之间守住齐国的立场。",blind:"过于照顾关系时，可能把自己的真实边界放到最后。",advice:"好的和解不靠自我牺牲；清晰说出自己的条件。"},
+{n:"诸葛亮",era:"三国 · 丞相 · 谋局者",tags:["洞察","担当","谋略"],v:[78,58,55,95,70,82,45,96],voice:"鞠躬尽瘁，死而后已。",bio:"蜀汉丞相，未出茅庐先定三分天下。一生谨慎周密，把责任扛到最后一刻。",blind:"事必躬亲，容易把自己耗干，也让身边人失去成长机会。",advice:"学会授权，留三分力气给自己。"},
+{n:"李白",era:"唐 · 诗仙 · 自由者",tags:["开创","表达","独立"],v:[52,60,88,66,97,25,95,38],voice:"天生我材必有用，千金散尽还复来。",bio:"盛唐诗仙，一生漫游山水，斗酒诗百篇。不肯摧眉折腰事权贵。",blind:"兴致来时全力以赴，兴致去时容易半途而废。",advice:"给热爱留一个稳定的支点，自由才走得远。"},
+{n:"苏轼",era:"宋 · 文豪 · 乐天派",tags:["共情","表达","豁达"],v:[55,84,72,80,94,48,70,66],voice:"一蓑烟雨任平生。",bio:"北宋文豪，一生屡遭贬谪，却把日子过成诗。走到哪里，哪里就有他的美食与文章。",blind:"太会自我宽慰，有时回避了真正该争取的东西。",advice:"豁达之外，也为自己认真争一次。"},
+{n:"王阳明",era:"明 · 心学宗师 · 行动派",tags:["决断","洞察","担当"],v:[90,62,76,93,78,74,68,90],voice:"知行合一，事上磨练。",bio:"明代思想家，龙场悟道，创心学。既能著书立说，也能带兵平叛。",blind:"标准太高，对自己和他人都容易苛刻。",advice:"允许不完美，行动本身就是修行。"},
+{n:"武则天",era:"唐 · 女皇 · 掌局者",tags:["决断","经营","担当"],v:[97,40,85,88,72,94,80,92],voice:"看朱成碧思纷纷，憔悴支离为忆君。",bio:"中国历史上唯一的女皇帝，从才人到帝王，步步为营，掌局半个世纪。",blind:"掌控感太强时，容易听不进不同意见。",advice:"留一个敢说真话的人在身边。"},
+{n:"陶渊明",era:"东晋 · 田园诗人 · 归隐者",tags:["独立","淡泊","自洽"],v:[48,66,58,74,82,30,97,44],voice:"采菊东篱下，悠然见南山。",bio:"东晋诗人，不为五斗米折腰，归隐田园。把清贫日子过成了千古向往。",blind:"回避冲突久了，可能错过本该属于你的机会。",advice:"退一步是智慧，退十步是逃避，分清两者。"},
+{n:"张骞",era:"汉 · 探险家 · 开拓者",tags:["开创","担当","坚韧"],v:[82,52,96,70,58,55,78,94],voice:"持汉节不失。",bio:"西汉使者，出使西域十三年，九死一生，开辟丝绸之路。",blind:"目标太远时，容易忽略沿途的人和自己的状态。",advice:"长路也要设驿站，休息不是放弃。"},
+{n:"李清照",era:"宋 · 词人 · 敏感者",tags:["洞察","表达","细腻"],v:[50,86,64,90,95,36,72,58],voice:"生当作人杰，死亦为鬼雄。",bio:"宋代婉约词宗，词风细腻又不失风骨。晚年漂泊，仍写下千古绝唱。",blind:"感受力太强，容易被情绪牵着走。",advice:"把敏感变成作品，而不是内耗。"},
+{n:"范蠡",era:"春秋 · 商圣 · 智者",tags:["经营","洞察","进退"],v:[84,56,80,92,66,97,76,70],voice:"飞鸟尽，良弓藏。",bio:"助越王勾践灭吴后急流勇退，经商成巨富，三散家财，世称商圣。",blind:"太懂进退，有时显得不够投入。",advice:"该all in的时候，别先想退路。"},
+{n:"岳飞",era:"宋 · 名将 · 守护者",tags:["担当","决断","忠诚"],v:[92,64,60,68,62,58,52,98],voice:"精忠报国。",bio:"南宋抗金名将，岳家军纪律严明。半生征战，只为收复河山。",blind:"原则太硬，容易在人情世故上吃亏。",advice:"守住底线，也学一点转弯。"},
+{n:"庄子",era:"战国 · 哲人 · 逍遥者",tags:["独立","洞察","超脱"],v:[46,70,82,96,88,28,98,40],voice:"逍遥于天地之间。",bio:"战国思想家，著《庄子》，以寓言说大道。楚王请他做相，他宁愿曳尾于涂中。",blind:"太超脱时，容易对现实问题袖手旁观。",advice:"看透之后，依然选择热爱具体的生活。"}
+];
+const QS=[
+["局面僵住了，所有人看向你，你会——",[["先拍板，错了再改",0],["先听各方想法，找共识",1],["换个全新的打法",2],["先观察，找关键破局点",3]]],
+["朋友深夜发来一长段emo，你回——",[["直接给解决方案",0],["先陪他把情绪说完",1],["讲个故事逗他笑",4],["帮他分析问题根源",3]]],
+["一份工作钱多但无聊，一份钱少但热爱，你选——",[["钱多的，先站稳",5],["热爱的，人生苦短",6],["看哪份能积累资源",5],["看哪份让我成长更快",2]]],
+["你最受不了别人说你——",[["优柔寡断",0],["不懂人心",1],["没想法",2],["看不透",3]]],
+["团队要选负责人，你自然会——",[["站出来扛",7],["做协调润滑剂",1],["出创意方案",2],["做幕后军师",3]]],
+["刷到一条爆款，你先想——",[["我能不能复制变现",5],["作者为什么这么想",3],["我想做个不一样的",2],["评论区在共鸣什么",1]]],
+["旅行时你更喜欢——",[["攻略做满，效率拉满",5],["走到哪算哪",6],["去没人去过的地方",2],["和当地人聊天",1]]],
+["被误解时你通常——",[["当场说清",4],["一笑置之",6],["用行动证明",7],["反思是不是自己表达问题",3]]],
+["你理想的生活状态是——",[["掌控局面",0],["被人需要",1],["自由自在",6],["不断探索新东西",2]]],
+["钱对你来说主要是——",[["安全感",5],["自由的门票",6],["做事的工具",7],["没太想过",6]]],
+["做决定时你最信——",[["直觉",0],["数据和分析",3],["大家的感受",1],["长期价值",5]]],
+["你最想被夸——",[["靠谱",7],["有才华",4],["有眼光",3],["有温度",1]]],
+["遇到强敌/强竞争对手，你——",[["正面迎战",0],["绕开打差异化",2],["谈合作共赢",1],["研究他的弱点",3]]],
+["一个项目失败了，你先——",[["复盘找原因",3],["安抚团队情绪",1],["立刻开新项目",2],["把责任扛下来",7]]],
+["独处时你最享受——",[["思考人生问题",3],["创作点什么",4],["什么都不想放空",6],["规划下一步",5]]],
+["如果能留一句话给后人，你希望是——",[["他改变了局面",0],["他温暖了很多人",1],["他活得自由",6],["他看透了本质",3]]]
+];
+let i=0,ans=[];
+function start(){document.getElementById('home').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render()}
+function render(){
+ document.getElementById('fill').style.width=(i/QS.length*100)+'%';
+ document.getElementById('step').textContent='第 '+(i+1)+' / '+QS.length+' 题';
+ document.getElementById('qtext').textContent=QS[i][0];
+ const box=document.getElementById('opts');box.innerHTML='';
+ QS[i][1].forEach(([t,d])=>{const b=document.createElement('button');b.className='opt';b.textContent=t;
+  b.onclick=()=>{ans[i]=d;i++;i<QS.length?render():show()};box.appendChild(b)});
+}
+function show(){
+ document.getElementById('quiz').classList.add('hidden');document.getElementById('result').classList.remove('hidden');
+ const mine=new Array(8).fill(30);ans.forEach(d=>mine[d]+=9);
+ let best=null,bd=1e9;FIGS.forEach(f=>{let s=0;f.v.forEach((v,k)=>s+=(v-mine[k])**2);if(s<bd){bd=s;best=f}});
+ const pct=Math.max(86,Math.min(98,Math.round(99-Math.sqrt(bd)/3.2)));
+ const top=best.v.indexOf(Math.max(...best.v));
+ document.getElementById('card').innerHTML=
+ '<div style="letter-spacing:.3em;font-size:11px;color:#a39a86">你的历史人物匹配结果</div>'+
+ '<div class="pct">'+pct+'%</div><div class="name">'+best.n+'</div>'+
+ '<p>'+best.era+'</p>'+best.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+
+ '<h3>人物心声</h3><div class="voice">“'+best.voice+'”</div>'+
+ '<h3>01 · 生平简介</h3><p>'+best.bio+'</p>'+
+ '<h3>02 · 八维能力结构</h3>'+D.map((d,k)=>'<div class="dim"><span class="nm">'+d+'</span><span class="tr"><i style="width:'+best.v[k]+'%"></i></span><span class="v">'+best.v[k]+'</span></div>').join('')+
+ '<h3>03 · 你与 TA 的共同底色</h3><p>第一底色 · '+D[top]+'。这是你与'+best.n+'最接近的一层性格底色，也是你做选择时最先启动的那部分自己。</p>'+
+ '<h3>04 · 性格盲点与风险提醒</h3><p>'+best.blind+'</p>'+
+ '<h3>05 · 给你的建议</h3><p>'+best.advice+'</p>';
+ window.scrollTo(0,0);
+}
+</script></body></html>
